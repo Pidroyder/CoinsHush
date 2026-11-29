@@ -1,0 +1,462 @@
+#:import dp kivy.metrics.dp
+
+<ExpenseRow@MDCard>
+    style: 'filled'
+    ripple_behavior: False
+    md_bg_color: app.surface_variant_color
+    radius: [dp(18), dp(18), dp(18), dp(18)]
+    elevation_level: 0
+    orientation: 'horizontal'
+    padding: '16dp', '12dp', '16dp', '12dp'
+    spacing: '12dp'
+    size_hint_y: None
+    height: '76dp'
+    headline: ''
+    supporting: ''
+    trailing: ''
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: '2dp'
+        size_hint_x: 1
+
+        MDLabel:
+            text: root.headline
+            theme_text_color: 'Primary'
+            font_size: '15sp'
+            bold: True
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDLabel:
+            text: root.supporting
+            theme_text_color: 'Custom'
+            text_color: app.secondary_text_color
+            font_size: '12sp'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+    MDLabel:
+        text: root.trailing
+        theme_text_color: 'Custom'
+        text_color: app.accent_color
+        font_size: '16sp'
+        bold: True
+        size_hint_y: None
+        height: self.texture_size[1]
+        size_hint_x: 0.3
+        text_size: self.width, None
+        halign: 'right'
+        valign: 'middle'
+
+
+<StatisticsRow@MDCard>
+    style: 'filled'
+    ripple_behavior: False
+    md_bg_color: app.surface_variant_color
+    radius: [dp(18), dp(18), dp(18), dp(18)]
+    elevation_level: 0
+    orientation: 'vertical'
+    padding: '16dp', '12dp', '16dp', '12dp'
+    spacing: '8dp'
+    size_hint_y: None
+    height: '84dp'
+    label_text: ''
+    amount_text: ''
+    share_value: 0.0
+
+    MDBoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: self.minimum_height
+
+        MDLabel:
+            text: root.label_text
+            theme_text_color: 'Primary'
+            font_size: '14sp'
+            size_hint_x: 1
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDLabel:
+            text: root.amount_text
+            theme_text_color: 'Custom'
+            text_color: app.accent_color
+            font_size: '14sp'
+            bold: True
+            size_hint_y: None
+            height: self.texture_size[1]
+            size_hint_x: 0.35
+            text_size: self.width, None
+            halign: 'right'
+
+    MDLinearProgressIndicator:
+        value: root.share_value * 100
+        size_hint_y: None
+        height: '6dp'
+
+
+<PeriodSegment@MDSegmentedButtonItem>
+    period_key: ''
+    period_text: ''
+
+    MDSegmentButtonLabel:
+        text: root.period_text
+
+
+<ExpenseDialogContent@MDBoxLayout>
+    orientation: 'vertical'
+    spacing: '16dp'
+    size_hint_y: None
+    height: self.minimum_height
+
+    MDTextField:
+        id: amount_field
+        mode: 'filled'
+        size_hint_y: None
+        height: '64dp'
+
+        MDTextFieldHintText:
+            id: amount_hint
+            text: app.translate('amount', app.language_code)
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint_y: None
+        height: self.minimum_height
+        spacing: '8dp'
+
+        MDLabel:
+            text: app.translate('category', app.language_code)
+            theme_text_color: 'Custom'
+            text_color: app.secondary_text_color
+            font_size: '13sp'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDButton:
+            id: category_button
+            style: 'tonal'
+            size_hint_x: 1
+            on_release: app.open_category_menu(self)
+
+            MDButtonText:
+                id: category_label
+                text: app.translate('choose_category', app.language_code)
+
+    MDTextField:
+        id: custom_category_field
+        mode: 'filled'
+        size_hint_y: None
+        height: 0
+        opacity: 0
+        disabled: True
+
+        MDTextFieldHintText:
+            id: custom_category_hint
+            text: app.translate('custom_category', app.language_code)
+
+
+MDBoxLayout:
+    orientation: 'vertical'
+    md_bg_color: app.surface_color
+
+    MDTopAppBar:
+        id: top_bar
+        size_hint_y: None
+        height: '68dp'
+        elevation_level: 0
+        md_bg_color: app.surface_variant_color
+
+        MDTopAppBarTitle:
+            id: top_bar_title
+            text: app.translate('tab_home', app.language_code)
+
+    MDScreenManager:
+        id: screen_manager
+
+        MDScreen:
+            name: 'home'
+
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: '16dp', '16dp', '16dp', '8dp'
+                spacing: '16dp'
+
+                MDCard:
+                    style: 'filled'
+                    ripple_behavior: False
+                    md_bg_color: app.surface_elevated_color
+                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    elevation_level: 0
+                    orientation: 'vertical'
+                    padding: '20dp'
+                    spacing: '8dp'
+                    size_hint_y: None
+                    height: self.minimum_height
+
+                    MDLabel:
+                        id: home_total_hint
+                        text: ''
+                        theme_text_color: 'Custom'
+                        text_color: app.secondary_text_color
+                        font_size: '13sp'
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                    MDLabel:
+                        id: home_total
+                        text: ''
+                        theme_text_color: 'Custom'
+                        text_color: app.accent_color
+                        font_size: '26sp'
+                        bold: True
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                MDLabel:
+                    text: app.translate('recent_expenses', app.language_code)
+                    theme_text_color: 'Primary'
+                    font_size: '18sp'
+                    bold: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDLabel:
+                    id: home_placeholder
+                    text: ''
+                    theme_text_color: 'Custom'
+                    text_color: app.secondary_text_color
+                    font_size: '14sp'
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDCard:
+                    style: 'filled'
+                    ripple_behavior: False
+                    md_bg_color: app.surface_elevated_color
+                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    elevation_level: 0
+                    orientation: 'vertical'
+                    padding: '8dp'
+                    size_hint_y: 1
+
+                    MDRecycleView:
+                        id: recent_list
+                        viewclass: 'ExpenseRow'
+                        data: []
+
+                        RecycleBoxLayout:
+                            default_size: None, dp(76)
+                            default_size_hint: 1, None
+                            size_hint_y: None
+                            height: self.minimum_height
+                            orientation: 'vertical'
+                            spacing: '10dp'
+
+        MDScreen:
+            name: 'statistics'
+
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: '16dp', '16dp', '16dp', '8dp'
+                spacing: '16dp'
+
+                MDSegmentedButton:
+                    id: period_selector
+                    size_hint_y: None
+                    height: '48dp'
+                    type: 'small'
+
+                    PeriodSegment:
+                        period_key: 'day'
+                        period_text: app.translate('period_day', app.language_code)
+                        on_release: app.select_period('day')
+
+                    PeriodSegment:
+                        period_key: 'week'
+                        period_text: app.translate('period_week', app.language_code)
+                        on_release: app.select_period('week')
+
+                    PeriodSegment:
+                        period_key: 'month'
+                        period_text: app.translate('period_month', app.language_code)
+                        on_release: app.select_period('month')
+                        active: True
+
+                    PeriodSegment:
+                        period_key: 'all'
+                        period_text: app.translate('period_all', app.language_code)
+                        on_release: app.select_period('all')
+
+                MDCard:
+                    style: 'filled'
+                    ripple_behavior: False
+                    md_bg_color: app.surface_elevated_color
+                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    elevation_level: 0
+                    orientation: 'vertical'
+                    padding: '20dp'
+                    spacing: '8dp'
+                    size_hint_y: None
+                    height: self.minimum_height
+
+                    MDLabel:
+                        id: statistics_total
+                        text: ''
+                        theme_text_color: 'Custom'
+                        text_color: app.accent_color
+                        font_size: '24sp'
+                        bold: True
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                    MDLabel:
+                        id: statistics_count
+                        text: ''
+                        theme_text_color: 'Custom'
+                        text_color: app.secondary_text_color
+                        font_size: '14sp'
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                MDLabel:
+                    id: statistics_category_hint
+                    text: ''
+                    theme_text_color: 'Primary'
+                    font_size: '18sp'
+                    bold: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDCard:
+                    style: 'filled'
+                    ripple_behavior: False
+                    md_bg_color: app.surface_elevated_color
+                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    elevation_level: 0
+                    orientation: 'vertical'
+                    padding: '8dp'
+                    size_hint_y: 1
+
+                    MDRecycleView:
+                        id: statistics_list
+                        viewclass: 'StatisticsRow'
+                        data: []
+
+                        RecycleBoxLayout:
+                            default_size: None, dp(84)
+                            default_size_hint: 1, None
+                            size_hint_y: None
+                            height: self.minimum_height
+                            orientation: 'vertical'
+                            spacing: '10dp'
+
+        MDScreen:
+            name: 'settings'
+
+            MDScrollView:
+
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    padding: '16dp', '16dp', '16dp', '8dp'
+                    size_hint_y: None
+                    height: self.minimum_height
+
+                    MDCard:
+                        style: 'filled'
+                        ripple_behavior: False
+                        md_bg_color: app.surface_elevated_color
+                        radius: [dp(24), dp(24), dp(24), dp(24)]
+                        elevation_level: 0
+                        orientation: 'vertical'
+                        padding: '8dp'
+                        size_hint_x: 1
+                        size_hint_y: None
+                        height: self.minimum_height
+
+                        MDList:
+                            size_hint_x: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+
+                            MDListItem:
+                                on_release: app.open_language_menu(self)
+
+                                MDListItemLeadingIcon:
+                                    icon: 'translate'
+                                MDListItemHeadlineText:
+                                    text: app.translate('language', app.language_code)
+                                MDListItemTrailingSupportingText:
+                                    id: language_value
+                                    text: ''
+
+                            MDListItem:
+                                on_release: app.open_theme_menu(self)
+
+                                MDListItemLeadingIcon:
+                                    icon: 'theme-light-dark'
+                                MDListItemHeadlineText:
+                                    text: app.translate('theme', app.language_code)
+                                MDListItemTrailingSupportingText:
+                                    id: theme_value
+                                    text: ''
+
+                            MDListItem:
+                                on_release: app.open_currency_menu(self)
+
+                                MDListItemLeadingIcon:
+                                    icon: 'currency-usd'
+                                MDListItemHeadlineText:
+                                    text: app.translate('currency', app.language_code)
+                                MDListItemTrailingSupportingText:
+                                    id: currency_value
+                                    text: ''
+
+                            MDListItem:
+                                on_release: app.open_github()
+
+                                MDListItemLeadingIcon:
+                                    icon: 'github'
+                                MDListItemHeadlineText:
+                                    text: app.translate('github', app.language_code)
+                                MDListItemTrailingIcon:
+                                    icon: 'chevron-right'
+
+    MDNavigationBar:
+        id: navigation_bar
+        md_bg_color: app.surface_variant_color
+
+        NavigationTab:
+            id: home_tab
+            screen_name: 'home'
+            active: True
+
+            MDNavigationItemIcon:
+                icon: 'home'
+            MDNavigationItemLabel:
+                text: app.translate('tab_home', app.language_code)
+
+        AddNavigationItem:
+            id: add_item
+
+            MDNavigationItemIcon:
+                icon: 'plus'
+
+        NavigationTab:
+            id: statistics_tab
+            screen_name: 'statistics'
+
+            MDNavigationItemIcon:
+                icon: 'chart-bar'
+            MDNavigationItemLabel:
+                text: app.translate('tab_statistics', app.language_code)
+
+        NavigationTab:
+            id: settings_tab
+            screen_name: 'settings'
+
+            MDNavigationItemIcon:
+                icon: 'cog'
+            MDNavigationItemLabel:
+                text: app.translate('tab_settings', app.language_code)
