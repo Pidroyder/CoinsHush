@@ -5,7 +5,7 @@ from models.finance import CURRENCIES
 DEFAULT_LANGUAGE = 'system'
 DEFAULT_THEME = 'Dark'
 DEFAULT_CURRENCY = 'RUB'
-LANGUAGES = ('system', 'ru', 'en')
+LANGUAGES = ('ru', 'en')
 THEMES = ('Light', 'Dark')
 
 
@@ -18,8 +18,10 @@ class Settings:
 
 
 def validate_language(language: str) -> str:
-    '''Возвращает поддерживаемый код языка.'''
-    return language if language in LANGUAGES else DEFAULT_LANGUAGE
+    '''Возвращает поддерживаемый код языка'''
+    if language in ('ru', 'en'):
+        return language
+    return 'system'
 
 
 def validate_theme(theme: str) -> str:

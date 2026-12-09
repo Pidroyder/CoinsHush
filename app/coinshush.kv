@@ -160,6 +160,7 @@
 MDBoxLayout:
     orientation: 'vertical'
     md_bg_color: app.surface_color
+    padding: '0dp', '28dp', '0dp', '8dp'
 
     MDTopAppBar:
         id: top_bar
@@ -381,6 +382,7 @@ MDBoxLayout:
                             height: self.minimum_height
 
                             MDListItem:
+                                padding: [dp(16), 0, dp(36), 0]
                                 on_release: app.open_language_menu(self)
 
                                 MDListItemLeadingIcon:
@@ -392,6 +394,7 @@ MDBoxLayout:
                                     text: ''
 
                             MDListItem:
+                                padding: [dp(16), 0, dp(36), 0]
                                 on_release: app.open_theme_menu(self)
 
                                 MDListItemLeadingIcon:
@@ -403,6 +406,7 @@ MDBoxLayout:
                                     text: ''
 
                             MDListItem:
+                                padding: [dp(16), 0, dp(36), 0]
                                 on_release: app.open_currency_menu(self)
 
                                 MDListItemLeadingIcon:
