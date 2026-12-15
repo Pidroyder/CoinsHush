@@ -7,7 +7,7 @@ package.domain = org.pidroyder
 source.dir = app
 source.include_exts = py,kv,sqlite3,jpg,jpeg,png
 source.exclude_dirs = tests,__pycache__
-version = 0.1
+version = 0.2
 icon.filename = images/icon.jpg
 presplash.filename = images/presplash.jpg
 
@@ -21,6 +21,7 @@ android.presplash_color = #000000
 android.permissions = INTERNET
 android.api = 35
 android.minapi = 21
+android.accept_sdk_license = True
 android.archs = arm64-v8a
 android.build_tools_version = 38.0.0-rc1
 

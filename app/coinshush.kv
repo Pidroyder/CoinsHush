@@ -4,7 +4,7 @@
     style: 'filled'
     ripple_behavior: False
     md_bg_color: app.surface_variant_color
-    radius: [dp(18), dp(18), dp(18), dp(18)]
+    radius: dp(18), dp(18), dp(18), dp(18)
     elevation_level: 0
     orientation: 'horizontal'
     padding: '16dp', '12dp', '16dp', '12dp'
@@ -54,7 +54,7 @@
     style: 'filled'
     ripple_behavior: False
     md_bg_color: app.surface_variant_color
-    radius: [dp(18), dp(18), dp(18), dp(18)]
+    radius: dp(18), dp(18), dp(18), dp(18)
     elevation_level: 0
     orientation: 'vertical'
     padding: '16dp', '12dp', '16dp', '12dp'
@@ -160,7 +160,7 @@
 MDBoxLayout:
     orientation: 'vertical'
     md_bg_color: app.surface_color
-    padding: '0dp', '28dp', '0dp', '8dp'
+    padding: '0dp', '28dp', '0dp', '48dp'
 
     MDTopAppBar:
         id: top_bar
@@ -236,7 +236,7 @@ MDBoxLayout:
                     style: 'filled'
                     ripple_behavior: False
                     md_bg_color: app.surface_elevated_color
-                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    radius: dp(24), dp(24), dp(24), dp(24)
                     elevation_level: 0
                     orientation: 'vertical'
                     padding: '8dp'
@@ -263,38 +263,48 @@ MDBoxLayout:
                 padding: '16dp', '16dp', '16dp', '8dp'
                 spacing: '16dp'
 
-                MDSegmentedButton:
-                    id: period_selector
+                MDScrollView:
                     size_hint_y: None
                     height: '48dp'
-                    type: 'small'
+                    do_scroll_x: True
+                    do_scroll_y: False
+                    bar_width: 0
 
-                    PeriodSegment:
-                        period_key: 'day'
-                        period_text: app.translate('period_day', app.language_code)
-                        on_release: app.select_period('day')
+                    MDSegmentedButton:
+                        id: period_selector
+                        size_hint_x: None
+                        width: self.minimum_width
+                        size_hint_y: None
+                        height: '48dp'
+                        type: 'small'
+                        adaptive_width: True
 
-                    PeriodSegment:
-                        period_key: 'week'
-                        period_text: app.translate('period_week', app.language_code)
-                        on_release: app.select_period('week')
+                        PeriodSegment:
+                            period_key: 'day'
+                            period_text: app.translate('period_day', app.language_code)
+                            on_release: app.select_period('day')
 
-                    PeriodSegment:
-                        period_key: 'month'
-                        period_text: app.translate('period_month', app.language_code)
-                        on_release: app.select_period('month')
-                        active: True
+                        PeriodSegment:
+                            period_key: 'week'
+                            period_text: app.translate('period_week', app.language_code)
+                            on_release: app.select_period('week')
 
-                    PeriodSegment:
-                        period_key: 'all'
-                        period_text: app.translate('period_all', app.language_code)
-                        on_release: app.select_period('all')
+                        PeriodSegment:
+                            period_key: 'month'
+                            period_text: app.translate('period_month', app.language_code)
+                            on_release: app.select_period('month')
+                            active: True
+
+                        PeriodSegment:
+                            period_key: 'all'
+                            period_text: app.translate('period_all', app.language_code)
+                            on_release: app.select_period('all')
 
                 MDCard:
                     style: 'filled'
                     ripple_behavior: False
                     md_bg_color: app.surface_elevated_color
-                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    radius: dp(24), dp(24), dp(24), dp(24)
                     elevation_level: 0
                     orientation: 'vertical'
                     padding: '20dp'
@@ -334,7 +344,7 @@ MDBoxLayout:
                     style: 'filled'
                     ripple_behavior: False
                     md_bg_color: app.surface_elevated_color
-                    radius: [dp(24), dp(24), dp(24), dp(24)]
+                    radius: dp(24), dp(24), dp(24), dp(24)
                     elevation_level: 0
                     orientation: 'vertical'
                     padding: '8dp'
@@ -368,7 +378,7 @@ MDBoxLayout:
                         style: 'filled'
                         ripple_behavior: False
                         md_bg_color: app.surface_elevated_color
-                        radius: [dp(24), dp(24), dp(24), dp(24)]
+                        radius: dp(24), dp(24), dp(24), dp(24)
                         elevation_level: 0
                         orientation: 'vertical'
                         padding: '8dp'
@@ -388,9 +398,14 @@ MDBoxLayout:
                                     icon: 'translate'
                                 MDListItemHeadlineText:
                                     text: app.translate('language', app.language_code)
-                                MDListItemTrailingSupportingText:
-                                    id: language_value
-                                    text: ''
+                            MDListItemTrailingSupportingText:
+                                id: language_value
+                                text: ''
+                                adaptive_width: False
+                                width: dp(120)
+                                text_size: self.width, None
+                                halign: 'right'
+                                shorten: True
 
                             MDListItem:
                                 on_release: app.open_theme_menu(self)
@@ -402,6 +417,11 @@ MDBoxLayout:
                                 MDListItemTrailingSupportingText:
                                     id: theme_value
                                     text: ''
+                                    adaptive_width: False
+                                    width: dp(120)
+                                    text_size: self.width, None
+                                    halign: 'right'
+                                    shorten: True
 
                             MDListItem:
                                 on_release: app.open_currency_menu(self)
@@ -413,6 +433,11 @@ MDBoxLayout:
                                 MDListItemTrailingSupportingText:
                                     id: currency_value
                                     text: ''
+                                    adaptive_width: False
+                                    width: dp(80)
+                                    text_size: self.width, None
+                                    halign: 'right'
+                                    shorten: True
 
                             MDListItem:
                                 on_release: app.open_github()
