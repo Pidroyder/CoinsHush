@@ -1,3 +1,5 @@
+[🇬🇧 English version](README.en.md)
+
 # CoinsHush
 
 **CoinsHush** — простое и удобное приложение для учёта личных расходов.
